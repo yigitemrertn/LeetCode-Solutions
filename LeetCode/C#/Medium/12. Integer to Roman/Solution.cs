@@ -55,7 +55,7 @@ public class Solution
                 }
                 else
                 {
-                    res = Rep(pairs[1 * x], 5 - current) + pairs[5 * x]  + res;
+                    res = Rep(pairs[1 * x], current)  + res;
                 }
             }
             else
