@@ -1,53 +1,74 @@
-# 📝 4. Median of Two Sorted Arrays (LeetCode)
+public class Solution
+{
+    string Rep(string s, int j)
+    {
+        string res = "";
+        for (int i = 0; i < j; i++)
+        {
+            res += s;
+        }
 
-🔗 [Problem Link](https://leetcode.com/problems/median-of-two-sorted-arrays/)
+        return res;
+    }
+    public string IntToRoman(int num)
+    {
+        Dictionary<int, string> pairs = new Dictionary<int, string>();
+        pairs.Add(1, "I");
+        pairs.Add(5, "V");
+        pairs.Add(10, "X");
+        pairs.Add(50, "L");
+        pairs.Add(100, "C");
+        pairs.Add(500, "D");
+        pairs.Add(1000, "M");
+        string res = "";
 
-![Difficulty](https://img.shields.io/badge/Difficulty-Hard-red) ![Language](https://img.shields.io/badge/Language-C#-blue)
+        int n = 1;
+        while (num >= 1)
+        {
+            
+            int current = num % 10;
+            int x = (int)Math.Pow(10, n - 1);
+            if (n == 4)
+            {
+                res = Rep("M", current) + res;
+                break;
+            }
 
-### 💡 Tags
-Array, Binary Search, Divide and Conquer
+            if (current > 5)
+            {
+                if (current == 9)
+                {
+                    res = pairs[1 * x] +
+                    pairs[10 * x] + res;
+                }
+                else
+                {
+                    res = pairs[5 * x] + Rep(pairs[1 * x], current - 5) + res;
+                }
+            }
+            else if (current < 5)
+            {
+                if (current == 4)
+                {
+                    res = pairs[1 * x] +
+                    pairs[5 * x] + res;
+                }
+                else
+                {
+                    res = Rep(pairs[1 * x], 5 - current) + pairs[5 * x]  + res;
+                }
+            }
+            else
+            {
+                res = pairs[5 *x] + res;
+            }
+            
+            num /= 10;
+            n++;
 
-### 🚀 Performance
-- **Runtime:** 2 ms
-- **Memory:** 55 MB
+        }
 
----
+        return res;
 
-### 📜 Problem Description
-
-Given two sorted arrays  `nums1`  and  `nums2`  of size  `m`  and  `n`  respectively, return  **the median**  of the two sorted arrays.
-
-The overall run time complexity should be  `O(log (m+n))` .
-
-**Example 1:**
-
-```
-Input: nums1 = [1,3], nums2 = [2]
-Output: 2.00000
-Explanation: merged array = [1,2,3] and median is 2.
-
-```
-
-**Example 2:**
-
-```
-Input: nums1 = [1,2], nums2 = [3,4]
-Output: 2.50000
-Explanation: merged array = [1,2,3,4] and median is (2 + 3) / 2 = 2.5.
-
-```
-
-**Constraints:**
-
-	
-- `nums1.length == m`
-	
-- `nums2.length == n`
-	
-- `0 <= m <= 1000`
-	
-- `0 <= n <= 1000`
-	
-- `1 <= m + n <= 2000`
-	
-- `-106 <= nums1[i], nums2[i] <= 106`
+    }
+}
