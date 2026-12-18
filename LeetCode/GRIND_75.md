@@ -62,7 +62,7 @@ Track your progress on the Grind 75 coding interview preparation list.
 - [ ] Reverse Linked List
 - [ ] Linked List Cycle
 - [ ] Merge Two Sorted Lists
-- [x] [Merge k Sorted Lists](./C#/Hard/Merge k Sorted Lists/)
+- [x] [Merge k Sorted Lists](./C#/Hard/23. Merge k Sorted Lists/)
 - [ ] Remove Nth Node From End of List
 - [ ] Reorder List
 
