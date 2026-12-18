@@ -3,7 +3,7 @@
 Track your progress on the Grind 100 coding interview preparation list.
 
 ## Progress
-- **Completed:** 5 / 100 (5.0%)
+- **Completed:** 6 / 100 (6.0%)
 
 ---
 
@@ -53,7 +53,7 @@ Track your progress on the Grind 100 coding interview preparation list.
 - [ ] Copy List with Random Pointer
 - [ ] LRU Cache
 - [ ] Sort List
-- [ ] Merge k Sorted Lists
+- [x] [Merge k Sorted Lists](./C#/Hard/Merge k Sorted Lists/)
 
 ### 📂 Binary Tree & BST
 - [ ] Invert Binary Tree
